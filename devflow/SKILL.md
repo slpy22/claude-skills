@@ -43,7 +43,7 @@ git -C . log --oneline -5 2>/dev/null || true
 | 설계 문서 없음, 코드 없음 | **기획 전** | STEP 1 (office-hours) |
 | 설계 문서 있음, TODOS.md 없음 | **백로그 미고정** ⚠️ | STEP 2 (spec + TODOS.md) — 가장 흔한 누락 지점 |
 | TODOS.md 있음, 아키텍처 미확정 | **설계 확정 전** | STEP 3 (plan-eng-review) |
-| 아키텍처 확정, Phase 1 미완 | **개발 중** | STEP 4 (개발 + checkpoint) |
+| 아키텍처 확정, Phase 1 미완 | **개발 중** | STEP 4 (개발 + context-save) |
 | Phase 1 완료, 미배포 | **배포 전** | STEP 5 (ship → document-release) |
 | 배포 완료, TODOS에 Phase 2 남음 | **다음 사이클** | STEP 6 (백로그에서 고도화 픽 → STEP 2로 회귀) |
 
@@ -108,11 +108,11 @@ Phase 2 고도화 항목 각각을 **`/spec`** 으로 추적 가능한 스펙/�
 
 ---
 
-## STEP 4: 개발 + 진행 보존
+## STEP 4: 개발 + 진행 보존 (context-save)
 
 Claude로 Phase 1 을 개발한다. devflow의 요구:
 
-- **긴 세션·컨텍스트 압축 대비**: 논리 단위가 끝날 때마다 **`/checkpoint`**(또는 `/context-save`)
+- **긴 세션·컨텍스트 압축 대비**: 논리 단위가 끝날 때마다 **`/context-save`**
   로 git 상태 + 결정 + **남은 작업**을 저장. 다음 세션은 `/context-restore` 로 복원.
 - **TODOS.md 실시간 갱신**: 완료한 Phase 1 항목은 `[x]` 로 체크. 개발 중 새로 발견한
   고도화 아이디어는 즉시 Phase 2 또는 Deferred 에 추가(잊기 전에).
