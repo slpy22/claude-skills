@@ -2,7 +2,7 @@
 name: devflow
 description: |
   개인 개발 파이프라인 가이드/게이트. 기획(office-hours) → 백로그 고정(spec/TODOS.md) →
-  아키텍처 확정(plan-eng-review) → 개발 → 배포(ship) → 문서·백로그 갱신(document-release)
+  아키텍처 확정(plan-eng-review) → 개발 → 배포(gstack-ship) → 문서·백로그 갱신(document-release)
   순서를 강제하고, "다음에 할 고도화"가 개발 중 잊히지 않도록 TODOS.md 백로그를 항상 유지한다.
   사용자가 "devflow", "다음 단계 뭐야", "개발 순서", "무엇부터", "고도화 뭐 남았지",
   "이 프로젝트 어디까지 했지" 라고 물으면 호출. 새 시스템 개발을 시작하거나, 초판을 다 만들고
@@ -44,7 +44,7 @@ git -C . log --oneline -5 2>/dev/null || true
 | 설계 문서 있음, TODOS.md 없음 | **백로그 미고정** ⚠️ | STEP 2 (spec + TODOS.md) — 가장 흔한 누락 지점 |
 | TODOS.md 있음, 아키텍처 미확정 | **설계 확정 전** | STEP 3 (plan-eng-review) |
 | 아키텍처 확정, Phase 1 미완 | **개발 중** | STEP 4 (개발 + context-save) |
-| Phase 1 완료, 미배포 | **배포 전** | STEP 5 (ship → document-release) |
+| Phase 1 완료, 미배포 | **배포 전** | STEP 5 (gstack-ship → document-release) |
 | 배포 완료, TODOS에 Phase 2 남음 | **다음 사이클** | STEP 6 (백로그에서 고도화 픽 → STEP 2로 회귀) |
 
 **STOP 규칙**: 한 번에 단계 하나만 안내한다. 사용자가 현재 단계를 끝냈다고 확인하기 전에
@@ -120,11 +120,11 @@ Claude로 Phase 1 을 개발한다. devflow의 요구:
 
 ---
 
-## STEP 5: 배포 + 마무리 관문 — ship → document-release  ★ 두 번째 핵심 게이트
+## STEP 5: 배포 + 마무리 관문 — gstack-ship → document-release  ★ 두 번째 핵심 게이트
 
 Phase 1 이 "끝났다" 싶으면 **바로 다음 것으로 넘어가지 말 것.**
 
-1. **`/ship`** — 테스트·리뷰·CHANGELOG·커밋·PR 로 초판을 정식 배포.
+1. **`/gstack-ship`** (gstack 의 출시 스킬 — Claude Code 내장 `/ship` 과 다른 것, 2026-12-01 이름 바뀜) — 테스트·리뷰·CHANGELOG·커밋·PR 로 초판을 정식 배포.
 2. **`/document-release`** — 실제 diff와 문서를 대조해 README/CHANGELOG/**TODOS.md** 갱신.
    이 과정에서 **남은 Phase 2 고도화가 강제로 눈앞에 다시 나온다.**
 

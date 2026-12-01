@@ -11,7 +11,7 @@ Claude Code에서 사용하는 커스텀 스킬 모음.
 AI 교차 검증 파이프라인 — 작업을 분할하고 다단계 검증/수정을 자동 반복.
 
 ### devflow
-개인 개발 파이프라인 가이드/게이트 — 기획(office-hours) → 백로그 고정(spec/TODOS.md) → 아키텍처 확정(plan-eng-review) → 개발 → 배포(ship) → 문서·백로그 갱신(document-release) 순서를 강제하고, TODOS.md 백로그로 고도화 항목이 잊히지 않게 유지. gstack 스킬 체인을 전제로 함.
+개인 개발 파이프라인 가이드/게이트 — 기획(office-hours) → 백로그 고정(spec/TODOS.md) → 아키텍처 확정(plan-eng-review) → 개발 → 배포(gstack-ship) → 문서·백로그 갱신(document-release) 순서를 강제하고, TODOS.md 백로그로 고도화 항목이 잊히지 않게 유지. gstack 스킬 체인을 전제로 함.
 
 ## 설치
 
